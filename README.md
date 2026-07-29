@@ -2,6 +2,12 @@
 
 **Cybreon** is an advanced, 3-tier microservices-based cybersecurity platform designed for rapid threat hunting, vulnerability assessment, and static malware detection. Engineered with a premium Enterprise "Stealth Glassmorphism" UI, Cybreon unifies multiple security auditing tools into a single, seamless dashboard.
 
+## 🟢 Live Project Demo
+The platform is fully deployed and accessible live:
+- **Client Interface (Web App): [https://cybreon-frontend.onrender.com](https://cybreon-frontend.onrender.com)**
+- **AI Core API:** `https://cybreon-ai-core.onrender.com`
+- **Backend Node API:** Hosted privately
+
 ## 🚀 Key Features
 
 * **🌐 Web Application Forensics:** Deep inspection of HTTP Security Headers (HSTS, XSS) and raw TCP extraction of SSL/TLS Certificates.
