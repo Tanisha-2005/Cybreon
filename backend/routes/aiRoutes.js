@@ -8,10 +8,10 @@ const router = express.Router();
 router.post('/analyze', protect, async (req, res) => {
   try {
     const { target, type, content } = req.body;
-    
+
     // Call the Python AI Microservice (assumes running on port 8000)
     const pythonAiUrl = 'http://localhost:8000/api/analyze';
-    
+
     const response = await axios.post(pythonAiUrl, {
       target,
       type,

@@ -1,10 +1,5 @@
 # Cybreon - Automated Cyber Threat Intelligence Platform 🛡️
 
-![Cybreon Banner](https://img.shields.io/badge/Status-Production_Ready-brightgreen?style=for-the-badge)
-![Next.js](https://img.shields.io/badge/Frontend-Next.js_14-black?style=for-the-badge&logo=next.js)
-![Node.js](https://img.shields.io/badge/Backend-Node.js-339933?style=for-the-badge&logo=nodedotjs)
-![Python](https://img.shields.io/badge/AI_Engine-Python_3-3776AB?style=for-the-badge&logo=python)
-
 **Cybreon** is an advanced, 3-tier microservices-based cybersecurity platform designed for rapid threat hunting, vulnerability assessment, and static malware detection. Engineered with a premium Enterprise "Stealth Glassmorphism" UI, Cybreon unifies multiple security auditing tools into a single, seamless dashboard.
 
 ## 🚀 Key Features

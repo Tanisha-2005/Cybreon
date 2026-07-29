@@ -37,7 +37,7 @@ router.post('/website', protect, async (req, res) => {
 
   try {
     const startTime = Date.now();
-    
+
     // Extract actual SSL Certificate
     let sslDetails = null;
     try {
@@ -66,11 +66,11 @@ router.post('/website', protect, async (req, res) => {
 
     const response = await axios.get(url.startsWith('http') ? url : `https://${url}`, { timeout: 5000 }).catch(err => err.response || err);
     const responseTime = Date.now() - startTime;
-    
+
     let score = 100;
     const headers = response.headers || {};
     const missingHeaders = [];
-    
+
     // Balanced Header Check
     const requiredHeaders = [
       { key: 'strict-transport-security', penalty: 10, name: 'HSTS (Critical)' },
@@ -98,7 +98,7 @@ router.post('/website', protect, async (req, res) => {
       score -= 5;
       missingHeaders.push(`X-Powered-By Exposed: ${headers['x-powered-by']}`);
     }
-    
+
     // If SSL completely failed or is missing
     if (!sslDetails) {
       score -= 30;
@@ -142,13 +142,13 @@ router.post('/network', protect, async (req, res) => {
     return new Promise((resolve) => {
       const socket = new net.Socket();
       socket.setTimeout(1200);
-      
-      socket.on('connect', () => { 
-        openPorts.push(port); 
+
+      socket.on('connect', () => {
+        openPorts.push(port);
         // Real Banner Grabbing
         socket.write('\r\n'); // Send a blank line to prompt some servers
       });
-      
+
       socket.on('data', (data) => {
         const banner = data.toString().trim().substring(0, 50); // Take first 50 chars
         if (banner && !banners[port]) {
@@ -160,20 +160,20 @@ router.post('/network', protect, async (req, res) => {
 
       socket.on('timeout', () => { socket.destroy(); resolve(); });
       socket.on('error', () => { socket.destroy(); resolve(); });
-      
+
       // If no data received after connect, resolve quickly
       setTimeout(() => { socket.destroy(); resolve(); }, 800);
-      
+
       socket.connect(port, host);
     });
   };
 
   try {
     await Promise.all(portsToCheck.map(checkPort));
-    
+
     let score = 100;
     let riskLevel = 'Low';
-    
+
     // Balanced Network Scoring Algorithm
     openPorts.forEach(port => {
       if ([21, 23].includes(port)) score -= 40; // Telnet/FTP are extremely dangerous
@@ -186,7 +186,7 @@ router.post('/network', protect, async (req, res) => {
     if (score < 50) riskLevel = 'Critical';
     else if (score < 75) riskLevel = 'High';
     else if (score < 90) riskLevel = 'Medium';
-    
+
     if (score < 0) score = 0;
 
     const scanResult = await Scan.create({
@@ -208,7 +208,7 @@ router.post('/network', protect, async (req, res) => {
 router.post('/file', protect, upload.single('file'), async (req, res) => {
   if (!req.file) return res.status(400).json({ message: 'File is required' });
   const { type } = req.body; // APK, Image, Video, File
-  
+
   try {
     const hashSum = crypto.createHash('sha256');
     hashSum.update(req.file.buffer);
@@ -272,7 +272,7 @@ router.post('/darkweb', protect, async (req, res) => {
   setTimeout(async () => {
     // Smart deterministic domain matching logic
     const domain = email.split('@')[1] || '';
-    
+
     let shouldFindLeak = false;
     let mockBreaches = [];
 
@@ -291,7 +291,7 @@ router.post('/darkweb', protect, async (req, res) => {
         mockBreaches.push({ Title: 'Unknown Dark Web Dump', BreachDate: '2023-11-12', Description: 'Credentials found on a dark web hacking forum.', DataClasses: ['Email', 'Passwords'] });
       }
     }
-    
+
     let result = { found: false, leaks: [] };
     if (shouldFindLeak) {
       result = { found: true, leaks: mockBreaches };
