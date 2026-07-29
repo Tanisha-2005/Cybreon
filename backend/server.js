@@ -63,7 +63,8 @@ const setupAdmin = async () => {
     const adminExists = await User.findOne({ username: 'AdminCybreon' });
     if (!adminExists) {
       const salt = await bcrypt.genSalt(10);
-      const hashedPassword = await bcrypt.hash('@Cybreon0101', salt);
+      const adminPassword = process.env.ADMIN_PASSWORD || '@Cybreon0101';
+      const hashedPassword = await bcrypt.hash(adminPassword, salt);
       await User.create({
         username: 'AdminCybreon',
         email: 'admin@cybreon.com',
