@@ -60,14 +60,16 @@ app.get('/api/dashboard/recent', protect, async (req, res) => {
 // Setup Admin
 const setupAdmin = async () => {
   try {
-    const adminExists = await User.findOne({ username: 'AdminCybreon' });
+    const adminUsername = process.env.ADMIN_USERNAME || 'AdminCybreon';
+    const adminEmail = process.env.ADMIN_EMAIL || 'admin@cybreon.com';
+    const adminExists = await User.findOne({ username: adminUsername });
     if (!adminExists) {
       const salt = await bcrypt.genSalt(10);
       const adminPassword = process.env.ADMIN_PASSWORD || '@Cybreon0101';
       const hashedPassword = await bcrypt.hash(adminPassword, salt);
       await User.create({
-        username: 'AdminCybreon',
-        email: 'admin@cybreon.com',
+        username: adminUsername,
+        email: adminEmail,
         password: hashedPassword,
         role: 'admin'
       });
